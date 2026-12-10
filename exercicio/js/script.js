@@ -22,7 +22,21 @@
 
 // Escreva o código do Bloco 1 abaixo:
 
+let apelido = document.querySelector('#input-apelido')
+let btnSalvar = document.querySelector('#btn-salvar-apelido')
+let salvo = document.querySelector('#apelido-salvo')
 
+btnSalvar.addEventListener('click', () => {
+  let nickName = apelido.value.trim()
+
+  if  (!nickName == ""){
+    nickname = localStorage.setItem('apelidoUsuario', nickName)
+    salvo.textContent = `Nickname: ${nickName}`
+  }
+  })
+
+  nickName = localStorage.getItem('apelidoUsuario')
+  salvo.textContent = nickName
 
 
 
