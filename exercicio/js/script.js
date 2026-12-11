@@ -22,21 +22,21 @@
 
 // Escreva o código do Bloco 1 abaixo:
 
-let apelido = document.querySelector('#input-apelido')
-let btnSalvar = document.querySelector('#btn-salvar-apelido')
-let salvo = document.querySelector('#apelido-salvo')
+let apelido = document.querySelector('#input-apelido');
+let btnSalvar = document.querySelector('#btn-salvar-apelido');
+let salvo = document.querySelector('#apelido-salvo');
 
 btnSalvar.addEventListener('click', () => {
-  let nickName = apelido.value.trim()
+  let nickName = apelido.value.trim();
 
   if  (!nickName == ""){
-    nickname = localStorage.setItem('apelidoUsuario', nickName)
-    salvo.textContent = `Nickname: ${nickName}`
+    nickname = localStorage.setItem('apelidoUsuario', nickName);
+    salvo.textContent = `Nickname: ${nickName}`;
   }
   })
 
-  nickName = localStorage.getItem('apelidoUsuario')
-  salvo.textContent = nickName
+  nickName = localStorage.getItem('apelidoUsuario');
+  salvo.textContent = nickName;
 
 
 
@@ -60,6 +60,38 @@ btnSalvar.addEventListener('click', () => {
 
 // Escreva o código do Bloco 2 abaixo:
 
+let bntApelido = document.querySelector ('#btn-limpar-apelido');
+
+ bntApelido.addEventListener('click', () => {
+
+ localStorage.removeItem('apelidoUsuario');
+
+ salvo.textContent = 'Visitante';
+})
+
+
+let bntTema = document.querySelector ("#btn-tema");
+
+bntTema.addEventListener('click', () => {
+  const claro = document.body.classList.toggle('tema-claro');
+
+  console.log (claro);
+
+  if(claro){
+    localStorage.setItem ('temaPreferido', 'claro');
+    } else {
+      localStorage.setItem ('temaPreferido', 'escuro');
+    }
+  });
+
+  const temaSalvo = localStorage.getItem ('temaPreferido');
+  if (temaSalvo ===  'claro'){
+    document.body.classList.add('tema-claro');
+  }
+
+
+
+
 
 
 
@@ -82,6 +114,13 @@ btnSalvar.addEventListener('click', () => {
    ========================================================================== */
 
 // Escreva o código do Bloco 3 abaixo:
+
+
+const anotacao = document.querySelector('#form-anotacao');
+const inputAnotacao = document.querySelector ('#lista-anotacoes');
+const listaAnotacao = document.querySelector('#lista-anotacoes');
+const total = document.querySelector ('#total-anotacoes');
+const minhasNotas = JSON.perse(localStorage) || [];
 
 
 
